@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" fill="none">
+  <defs>
+    <radialGradient id="authGlow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0a1326" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="115" y1="180" x2="225" y2="305" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="210" cy="185" rx="185" ry="140" fill="url(#authGlow)"/>
+
+  <!-- Floating chat/code cards -->
+  <rect x="44" y="88" width="66" height="44" rx="12" fill="#132240" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="62" cy="106" r="5" fill="#38bdf8"/>
+  <rect x="74" y="102" width="24" height="5" rx="2.5" fill="#93c5fd"/>
+  <rect x="56" y="116" width="40" height="4" rx="2" fill="#64748b"/>
+
+  <rect x="206" y="42" width="96" height="54" rx="14" fill="#132240" stroke="#6366f1" stroke-opacity="0.55" stroke-width="1.5"/>
+  <rect x="222" y="59" width="54" height="6" rx="3" fill="#60a5fa"/>
+  <rect x="222" y="72" width="66" height="5" rx="2.5" fill="#475569"/>
+
+  <rect x="288" y="138" width="84" height="52" rx="14" fill="#132240" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="330" y="171" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="22" font-weight="700">&lt;/&gt;</text>
+
+  <!-- Desk -->
+  <rect x="52" y="294" width="316" height="12" rx="6" fill="#1e293b"/>
+
+  <!-- Candidate torso & head -->
+  <path d="M110 294c6-52 30-78 62-78s56 26 62 78H110z" fill="url(#shirt)"/>
+  <rect x="160" y="168" width="24" height="26" rx="10" fill="#f3b699"/>
+  <ellipse cx="172" cy="136" rx="34" ry="38" fill="#f6c4aa"/>
+  <path d="M137 132c0-24 16-40 37-40 20 0 34 14 34 36-8-12-21-15-37-13-14 2-25 8-34 17z" fill="#1e293b"/>
+  <!-- Glasses / eyes -->
+  <circle cx="160" cy="139" r="3" fill="#0f172a"/>
+  <circle cx="182" cy="139" r="3" fill="#0f172a"/>
+  <path d="M165 153c4 4 10 4 14 0" stroke="#9a4e36" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Laptop -->
+  <path d="M174 226h104c6 0 10 4 9 10l-10 58H164l10-68z" fill="#1e293b" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="226" cy="259" r="6" fill="#60a5fa" fill-opacity="0.8"/>
+  <rect x="150" y="290" width="136" height="6" rx="3" fill="#334155"/>
+</svg>

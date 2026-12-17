@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>About – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to about content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+        <span>Interview<span class="brand-logo-accent">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="public-auth-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="public-main" tabindex="-1">
+    <div class="section-header-center">
+      <h1 class="page-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem);">About InterviewAI</h1>
+      <p>Our mission is to help students and professionals ace their interviews with the power of AI.</p>
+    </div>
+
+    <section class="about-split" style="margin-bottom:2.5rem;">
+      <div class="card" style="display:grid;place-items:center;">
+        <img src="assets/about-team.svg" alt="Student collaborating with InterviewAI assistant" width="420" height="290">
+      </div>
+      <div class="card">
+        <h2 class="card-title">Why InterviewAI?</h2>
+        <ul class="checklist">
+          <li><span class="badge badge-green">✓</span><span>AI-powered interview questions across 6 technical tracks</span></li>
+          <li><span class="badge badge-green">✓</span><span>Real-time NLP feedback, concept coverage, and suggestions</span></li>
+          <li><span class="badge badge-green">✓</span><span>Multiple role categories with Beginner, Intermediate, and Advanced depth</span></li>
+          <li><span class="badge badge-green">✓</span><span>Track your progress through performance analytics and history</span></li>
+          <li><span class="badge badge-green">✓</span><span>Improve your resume with automated PDF skill-gap detection</span></li>
+          <li><span class="badge badge-green">✓</span><span>Built for college students, fresh graduates, and job seekers</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="features-grid">
+      <article class="card">
+        <h2 class="card-title">Project Introduction</h2>
+        <p class="page-subtitle">
+          InterviewAI (AI-Powered Interview Preparation System) was built as an Industrial Training project to replace unstructured self-study with an interactive, timed mock interview and feedback workflow backed by Node.js, MongoDB, and Python NLP.
+        </p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Mission & Vision</h2>
+        <p class="page-subtitle">
+          <strong>Mission:</strong> Make structured, personalized technical interview practice accessible to every student.
+          <br><strong>Vision:</strong> Empower fresh graduates to recognize weak concepts early, refine their resumes, and enter placements with clarity and confidence.
+        </p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">How AI Helps Candidates</h2>
+        <p class="page-subtitle">
+          Using tokenization, concept matching, and TF-IDF cosine similarity in Python, InterviewAI analyzes written answers against expected concepts and model solutions—highlighting what you got right and what to strengthen next.
+        </p>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Benefits for Students & Job Seekers</h2>
+        <p class="page-subtitle">
+          Practice at your own pace under realistic time limits, maintain a full history of sessions, identify low-scoring categories automatically, and align your resume skills with your target role.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>InterviewAI – AI-Powered Interview Preparation System</span>
+      <span><a href="index.html">Home</a> • <a href="pricing.html">Pricing</a> • <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/public.js"></script>
+</body>
+</html>

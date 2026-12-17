@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>InterviewAI – AI-Powered Interview Preparation System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+        <span>Interview<span class="brand-logo-accent">AI</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions" id="public-auth-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="public-main" tabindex="-1">
+    <section class="hero-section">
+      <div>
+        <h1 class="hero-heading">Ace Your Next Interview with AI</h1>
+        <p class="hero-subtitle">
+          Get personalized interview questions, real-time feedback, and improve your skills with AI-powered mock interviews.
+        </p>
+        <div class="hero-cta-row">
+          <a href="register.html" class="btn btn-primary" id="hero-get-started">Get Started →</a>
+          <button type="button" class="btn btn-secondary" command="show-modal" commandfor="demo-dialog" id="watch-demo-btn">
+            Watch Demo
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual-wrap">
+        <img
+          src="assets/hero-robot.svg"
+          alt="InterviewAI friendly AI interview assistant"
+          width="460"
+          height="400"
+          fetchpriority="high"
+        >
+        <div class="hero-floating-pills" aria-label="Core capabilities">
+          <div class="hero-pill">
+            <span class="badge badge-blue">AI</span>
+            <span>AI Questions</span>
+          </div>
+          <div class="hero-pill">
+            <span class="badge badge-purple">NLP</span>
+            <span>Real-time Feedback</span>
+          </div>
+          <div class="hero-pill">
+            <span class="badge badge-green">Track</span>
+            <span>Track Progress</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-metrics-section" aria-label="Platform highlights">
+      <p class="promo-metrics-caption">Reference Platform Metrics (Promotional Overview)</p>
+      <div class="promo-metrics-bar">
+        <div>
+          <div class="promo-metric-num">1000+</div>
+          <div class="promo-metric-label">Practice Questions</div>
+        </div>
+        <div>
+          <div class="promo-metric-num">95%</div>
+          <div class="promo-metric-label">User Satisfaction</div>
+        </div>
+        <div>
+          <div class="promo-metric-num">5+</div>
+          <div class="promo-metric-label">Interview Categories</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section-block">
+      <div class="section-header-center">
+        <h2>Built for Real Technical Readiness</h2>
+        <p>Everything students, fresh graduates, and job seekers need to practice systematically and close skill gaps.</p>
+      </div>
+      <div class="features-grid">
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-blue">01</span> Timed Mock Interview Simulator</h3>
+          <p class="page-subtitle">Practice sequential domain questions with a countdown timer, contextual hints, word counter, and question progress tracker.</p>
+        </article>
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-purple">02</span> Python NLP Answer Evaluation</h3>
+          <p class="page-subtitle">Every response is analyzed for concept coverage, TF-IDF semantic similarity, completeness, missing points, and suggested improvements.</p>
+        </article>
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-green">03</span> Performance Analytics & History</h3>
+          <p class="page-subtitle">Track overall scores, correct/partial/incorrect breakdowns, category-wise progress bars, and review past interview feedback anytime.</p>
+        </article>
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-amber">04</span> PDF Resume Skill-Gap Analyzer</h3>
+          <p class="page-subtitle">Upload your PDF resume to extract technical skills, compare against target roles, spot missing skills, and receive actionable advice.</p>
+        </article>
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-blue">05</span> Six Core Career Tracks</h3>
+          <p class="page-subtitle">Curated beginner, intermediate, and advanced questions across Frontend, Backend, Python, Data Analyst, ML, and Cybersecurity.</p>
+        </article>
+        <article class="card card-interactive">
+          <h3 class="card-title"><span class="badge badge-rose">06</span> Personalized Candidate Profile</h3>
+          <p class="page-subtitle">Manage your academic details, target career track, technical interests, and default interview timer preferences securely.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section-block">
+      <div class="section-header-center">
+        <h2>How InterviewAI Works</h2>
+        <p>A four-step preparation loop designed around measurable improvement.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="card">
+          <div class="step-badge-num">1</div>
+          <h3 class="card-title">Choose Your Category</h3>
+          <p class="page-subtitle">Create your candidate profile and pick from six specialized technical interview tracks.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge-num">2</div>
+          <h3 class="card-title">Answer Under Time</h3>
+          <p class="page-subtitle">Respond clearly within the countdown timer using optional hints when you need a nudge.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge-num">3</div>
+          <h3 class="card-title">Review NLP Feedback</h3>
+          <p class="page-subtitle">Inspect matched concepts, missing keywords, weak areas, and a recommended sample answer.</p>
+        </article>
+        <article class="card">
+          <div class="step-badge-num">4</div>
+          <h3 class="card-title">Track & Analyze Resume</h3>
+          <p class="page-subtitle">Monitor category progress over time and upload your PDF resume to close remaining skill gaps.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="demo-dialog" class="app-dialog" closedby="any" aria-labelledby="demo-dialog-title">
+    <div class="dialog-header">
+      <h1 id="demo-dialog-title" class="dialog-title">InterviewAI Interactive Walkthrough</h1>
+      <button type="button" class="icon-btn" id="demo-close-btn" aria-label="Close walkthrough">×</button>
+    </div>
+    <div class="form-stack">
+      <div class="card">
+        <h2 class="card-title">1. Timed Mock Interviews</h2>
+        <p class="page-subtitle">Select from Frontend, Backend, Python, Data Analyst, Machine Learning, or Cybersecurity and answer sequential questions with a live countdown timer and hint drawer.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">2. Immediate NLP Evaluation</h2>
+        <p class="page-subtitle">Our Python NLP evaluator scores concept coverage, TF-IDF similarity, and explanation structure, highlighting exact matched concepts and missing points.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">3. PDF Resume Analysis</h2>
+        <p class="page-subtitle">Upload a PDF resume to automatically extract skills, compare against target job roles, and generate practical improvement recommendations.</p>
+      </div>
+      <div class="answer-actions-row">
+        <a href="register.html" class="btn btn-primary">Create Free Account →</a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand-logo" href="index.html">
+          <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+          <span>Interview<span class="brand-logo-accent">AI</span></span>
+        </a>
+        <p class="page-subtitle" style="margin-top:0.75rem;">
+          AI-Powered Interview Preparation System for college students, fresh graduates, and job seekers.
+        </p>
+      </div>
+      <div>
+        <h2 class="footer-title">Platform</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Practice</h2>
+        <ul class="footer-links">
+          <li><a href="categories.html">Mock Interviews</a></li>
+          <li><a href="resume-analysis.html">Resume Analysis</a></li>
+          <li><a href="performance.html">Performance Analytics</a></li>
+          <li><a href="contact.html">Support & Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>InterviewAI – AI-Powered Interview Preparation System</span>
+      <span>Industrial Training Project • Built with HTML, CSS, JavaScript, Node.js, MongoDB & Python NLP</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/public.js"></script>
+</body>
+</html>

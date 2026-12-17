@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#070d1b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="150" y1="80" x2="310" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="155" y1="125" x2="305" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b152a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="230" cy="200" r="185" fill="url(#halo)"/>
+  <circle cx="230" cy="200" r="145" stroke="#3b82f6" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="230" cy="200" r="115" stroke="#6366f1" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Ground glow -->
+  <ellipse cx="230" cy="355" rx="95" ry="16" fill="#3b82f6" fill-opacity="0.22"/>
+
+  <!-- Antenna -->
+  <line x1="230" y1="68" x2="230" y2="95" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="230" cy="60" r="10" fill="#38bdf8"/>
+  <circle cx="230" cy="60" r="16" fill="#38bdf8" fill-opacity="0.25"/>
+
+  <!-- Ear receivers -->
+  <rect x="130" y="138" width="18" height="44" rx="9" fill="#3b82f6"/>
+  <rect x="312" y="138" width="18" height="44" rx="9" fill="#3b82f6"/>
+
+  <!-- Head -->
+  <rect x="145" y="95" width="170" height="122" rx="44" fill="url(#bodyGrad)" stroke="#f8fafc" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="163" y="116" width="134" height="80" rx="28" fill="url(#visorGrad)" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"/>
+
+  <!-- Glowing eyes and smile -->
+  <ellipse cx="201" cy="152" rx="14" ry="15" fill="#38bdf8"/>
+  <ellipse cx="259" cy="152" rx="14" ry="15" fill="#38bdf8"/>
+  <circle cx="197" cy="147" r="4" fill="#e0f2fe"/>
+  <circle cx="255" cy="147" r="4" fill="#e0f2fe"/>
+  <path d="M214 176c6 8 26 8 32 0" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Neck & Torso -->
+  <rect x="206" y="216" width="48" height="18" rx="8" fill="#475569"/>
+  <path d="M168 234c0-10 8-18 18-18h88c10 0 18 8 18 18l-14 82c-3 14-14 24-28 24h-40c-14 0-25-10-28-24l-14-82z" fill="url(#bodyGrad)" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Chest AI badge -->
+  <rect x="197" y="246" width="66" height="42" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="230" cy="267" r="11" fill="url(#accentBlue)"/>
+  <path d="M225 267l3.5 3.5 6.5-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Arms -->
+  <path d="M166 238c-26 6-46 22-56 44" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="106" cy="288" r="14" fill="#3b82f6"/>
+  <path d="M294 238c26 6 46 22 56 44" stroke="#cbd5e1" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="354" cy="288" r="14" fill="#3b82f6"/>
+
+  <!-- Floating sparkles -->
+  <circle cx="88" cy="115" r="5" fill="#60a5fa" fill-opacity="0.7"/>
+  <circle cx="378" cy="108" r="6" fill="#a78bfa" fill-opacity="0.75"/>
+  <circle cx="385" cy="240" r="4" fill="#34d399" fill-opacity="0.75"/>
+  <circle cx="76" cy="222" r="4" fill="#38bdf8" fill-opacity="0.65"/>
+</svg>

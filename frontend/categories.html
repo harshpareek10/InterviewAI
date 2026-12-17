@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Category Selection – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to categories</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Choose Your Interview Category</h1>
+            <p class="page-subtitle">Select a category to start practising with AI-evaluated technical questions.</p>
+          </div>
+          <a href="history.html" class="btn btn-secondary btn-sm">Past Sessions</a>
+        </div>
+
+        <section class="card session-config-bar" aria-label="Session options">
+          <div class="field" style="min-inline-size:180px;">
+            <label for="difficulty-select">Difficulty Level</label>
+            <select id="difficulty-select" class="select-control">
+              <option value="All">All Levels (Mixed)</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field" style="min-inline-size:180px;">
+            <label for="question-count-select">Questions per Session</label>
+            <select id="question-count-select" class="select-control">
+              <option value="10">10 Questions (Full Mock)</option>
+              <option value="5">5 Questions (Quick Practice)</option>
+              <option value="3">3 Questions (Warm-up)</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="categories-grid" class="categories-grid" aria-label="Interview categories">
+          <div class="card"><p class="page-subtitle">Loading categories from MongoDB...</p></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/categories.js"></script>
+</body>
+</html>

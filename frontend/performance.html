@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Performance Analysis – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to performance analytics</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Performance Analysis</h1>
+            <p class="page-subtitle">Detailed analysis calculated from your actual mock interview records.</p>
+          </div>
+          <a href="categories.html" class="btn btn-primary btn-sm">Practice Weak Areas →</a>
+        </div>
+
+        <section class="perf-top-grid">
+          <div class="card" style="display:grid;place-items:center;gap:0.75rem;text-align:center;">
+            <div id="perf-overall-ring"></div>
+            <span class="field-hint">Overall Score across <strong id="perf-total-q-label">0</strong> questions</span>
+          </div>
+
+          <div class="card" style="display:grid;align-content:center;">
+            <h2 class="card-title">Answer Breakdown</h2>
+            <div class="breakdown-grid">
+              <div>
+                <div class="stat-value" style="color:var(--accent-green);" id="perf-correct-count">0</div>
+                <div class="stat-label">Correct Answers</div>
+              </div>
+              <div>
+                <div class="stat-value" style="color:var(--accent-amber);" id="perf-partial-count">0</div>
+                <div class="stat-label">Partially Correct</div>
+              </div>
+              <div>
+                <div class="stat-value" style="color:var(--accent-rose);" id="perf-incorrect-count">0</div>
+                <div class="stat-label">Incorrect</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Category-wise Performance</h2>
+            <div id="perf-category-bars" class="form-stack"></div>
+          </div>
+        </section>
+
+        <section class="dashboard-split-row" style="margin-top:0;">
+          <div class="card">
+            <h2 class="card-title"><span class="badge badge-green">✓</span> Strengths</h2>
+            <ul id="perf-strengths-list" class="checklist"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title"><span class="badge badge-rose">!</span> Areas to Improve</h2>
+            <ul id="perf-improve-list" class="checklist"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/performance.js"></script>
+</body>
+</html>

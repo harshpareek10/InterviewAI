@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Pricing – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to pricing plans</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+        <span>Interview<span class="brand-logo-accent">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="pricing.html" aria-current="page">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="public-auth-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="public-main" tabindex="-1">
+    <div class="section-header-center">
+      <h1 class="page-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem);">Choose the Right Plan</h1>
+      <p>Start free and compare InterviewAI academic plan tiers.</p>
+    </div>
+
+    <div class="alert-banner alert-info" style="max-inline-size:820px;margin:0 auto 2rem;">
+      <span><strong>Academic Project Notice:</strong> These pricing tiers are informational for this industrial training project. No payment gateway or billing occurs, and all core mock interview and resume analysis tools are available to registered student accounts.</span>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="card pricing-card">
+        <div>
+          <h2 class="card-title">Free</h2>
+          <p class="page-subtitle">Essential interview preparation for beginners.</p>
+        </div>
+        <div>
+          <span class="pricing-amount">₹0</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <ul class="checklist">
+          <li><span class="badge badge-green">✓</span> <span>30 practice questions across core topics</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Basic NLP answer feedback</span></li>
+          <li><span class="badge badge-green">✓</span> <span>1 interview category access</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Session history log</span></li>
+        </ul>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </article>
+
+      <article class="card pricing-card is-featured">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <h2 class="card-title" style="margin:0;">Pro</h2>
+            <span class="badge badge-purple">Most Popular</span>
+          </div>
+          <p class="page-subtitle" style="margin-top:0.4rem;">Full preparation toolkit for placement season.</p>
+        </div>
+        <div>
+          <span class="pricing-amount">₹499</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <ul class="checklist">
+          <li><span class="badge badge-green">✓</span> <span>400+ practice questions across levels</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Detailed NLP concept & gap feedback</span></li>
+          <li><span class="badge badge-green">✓</span> <span>All 6 interview categories unlocked</span></li>
+          <li><span class="badge badge-green">✓</span> <span>PDF resume skill-gap analysis</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Category-wise performance analytics</span></li>
+        </ul>
+        <button type="button" class="btn btn-purple" data-plan="Pro (₹499/month)">Select Pro Info</button>
+      </article>
+
+      <article class="card pricing-card">
+        <div>
+          <h2 class="card-title">Premium</h2>
+          <p class="page-subtitle">Comprehensive readiness for intensive prep.</p>
+        </div>
+        <div>
+          <span class="pricing-amount">₹899</span>
+          <span class="pricing-period">/month</span>
+        </div>
+        <ul class="checklist">
+          <li><span class="badge badge-green">✓</span> <span>Unlimited mock interview sessions</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Advanced NLP evaluation & sample answers</span></li>
+          <li><span class="badge badge-green">✓</span> <span>All 6 categories + custom difficulty</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Resume readiness indicator & recommendations</span></li>
+          <li><span class="badge badge-green">✓</span> <span>Priority academic support inquiries</span></li>
+        </ul>
+        <button type="button" class="btn btn-primary" data-plan="Premium (₹899/month)">Select Premium Info</button>
+      </article>
+    </div>
+  </main>
+
+  <dialog id="plan-info-dialog" class="app-dialog" closedby="any" aria-labelledby="plan-dialog-title">
+    <div class="dialog-header">
+      <h1 id="plan-dialog-title" class="dialog-title">Informational Plan Details</h1>
+      <button type="button" class="icon-btn" id="plan-dialog-close" aria-label="Close plan info">×</button>
+    </div>
+    <p id="plan-dialog-message" class="page-subtitle" style="margin-bottom:1.25rem;"></p>
+    <div class="answer-actions-row">
+      <a href="register.html" class="btn btn-primary">Register & Practice Free →</a>
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>InterviewAI – AI-Powered Interview Preparation System</span>
+      <span><a href="index.html">Home</a> • <a href="about.html">About</a> • <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/public.js"></script>
+</body>
+</html>

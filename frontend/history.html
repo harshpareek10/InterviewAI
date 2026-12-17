@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Interview History – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to interview history</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Interview History</h1>
+            <p class="page-subtitle">View your past mock interviews, filter by category/date/score, and review feedback.</p>
+          </div>
+          <a href="performance.html" class="btn btn-secondary btn-sm">Performance Analysis →</a>
+        </div>
+
+        <section class="card" style="margin-bottom:1.25rem;" aria-label="Filter interview sessions">
+          <search>
+            <form id="history-filter-form" class="form-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end;">
+              <div class="field">
+                <label for="filter-category">Category</label>
+                <select id="filter-category" class="select-control">
+                  <option value="All">All Categories</option>
+                  <option value="Frontend Developer">Frontend Developer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Python Developer">Python Developer</option>
+                  <option value="Data Analyst">Data Analyst</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filter-date">From Date</label>
+                <input type="date" id="filter-date" class="input-control">
+              </div>
+              <div class="field">
+                <label for="filter-score">Score Range</label>
+                <select id="filter-score" class="select-control">
+                  <option value="All">All Scores</option>
+                  <option value="80">80% and above</option>
+                  <option value="50">50% – 79%</option>
+                  <option value="0-49">Below 50%</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:0.5rem;">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <button type="button" id="reset-filters-btn" class="btn btn-ghost">Reset</button>
+              </div>
+            </form>
+          </search>
+        </section>
+
+        <div tabindex="0" role="region" aria-labelledby="history-table-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="history-table-caption" class="visually-hidden">Previous mock interview sessions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Interview Date</th>
+                <th scope="col">Interview Category</th>
+                <th scope="col">Questions</th>
+                <th scope="col">Score</th>
+                <th scope="col">Completion Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="6">Loading interview history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="session-details-dialog" class="app-dialog" closedby="any" aria-labelledby="session-dialog-title">
+    <div class="dialog-header">
+      <h1 id="session-dialog-title" class="dialog-title">Session Details</h1>
+      <button type="button" class="icon-btn" id="session-dialog-close" aria-label="Close session details">×</button>
+    </div>
+    <div id="session-dialog-body" class="form-stack"></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/history.js"></script>
+</body>
+</html>

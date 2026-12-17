@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Profile & Settings – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to profile</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Candidate Profile</h1>
+            <p class="page-subtitle">Manage your personal details, academic affiliation, career track, and interview settings.</p>
+          </div>
+          <button type="button" id="toggle-edit-profile-btn" class="btn btn-secondary btn-sm">Edit Profile</button>
+        </div>
+
+        <section class="card" style="margin-bottom:1.5rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <div class="user-avatar-sm" id="profile-avatar-lg" style="inline-size:68px;block-size:68px;font-size:1.35rem;"></div>
+              <div>
+                <h2 style="margin:0;font-size:1.35rem;" id="profile-display-name">Candidate</h2>
+                <p class="page-subtitle" id="profile-display-track">Target Career Track</p>
+                <p class="field-hint" id="profile-display-location"></p>
+              </div>
+            </div>
+            <span class="badge badge-blue" id="profile-provider-badge">Local Account</span>
+          </div>
+
+          <div id="profile-summary-view" class="form-stack" style="margin-top:1.5rem;border-top:1px solid var(--border-subtle);padding-top:1.25rem;">
+            <div class="form-grid-2">
+              <div><span class="field-hint">Full Name</span><div id="view-name"></div></div>
+              <div><span class="field-hint">Email</span><div id="view-email"></div></div>
+              <div><span class="field-hint">Roll Number</span><div id="view-roll"></div></div>
+              <div><span class="field-hint">College Name</span><div id="view-college"></div></div>
+              <div><span class="field-hint">Phone Number</span><div id="view-phone"></div></div>
+              <div><span class="field-hint">Target Career Track</span><div id="view-track"></div></div>
+            </div>
+            <div>
+              <span class="field-hint">Technical Interests</span>
+              <div id="view-interests" class="chip-list" style="margin-top:0.35rem;"></div>
+            </div>
+          </div>
+
+          <form id="profile-edit-form" class="form-stack" style="margin-top:1.5rem;border-top:1px solid var(--border-subtle);padding-top:1.25rem;" hidden>
+            <div id="profile-alert" class="alert-banner alert-info" hidden></div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" class="input-control" minlength="2" required>
+              </div>
+              <div class="field">
+                <label for="prof-email">Email (read-only)</label>
+                <input type="email" id="prof-email" class="input-control" readonly>
+              </div>
+              <div class="field">
+                <label for="prof-roll">Roll Number</label>
+                <input type="text" id="prof-roll" class="input-control">
+              </div>
+              <div class="field">
+                <label for="prof-college">College Name</label>
+                <input type="text" id="prof-college" class="input-control">
+              </div>
+              <div class="field">
+                <label for="prof-phone">Phone Number</label>
+                <input type="tel" id="prof-phone" class="input-control">
+              </div>
+              <div class="field">
+                <label for="prof-location">City / Location</label>
+                <input type="text" id="prof-location" class="input-control" placeholder="Jaipur, Rajasthan">
+              </div>
+              <div class="field">
+                <label for="prof-track">Target Career Track</label>
+                <select id="prof-track" class="select-control">
+                  <option value="Frontend Developer">Frontend Developer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Python Developer">Python Developer</option>
+                  <option value="Data Analyst">Data Analyst</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prof-avatar-url">Profile Image URL (optional)</label>
+                <input type="url" id="prof-avatar-url" class="input-control" placeholder="https://...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prof-interests">Technical Interests (comma-separated)</label>
+              <input type="text" id="prof-interests" class="input-control" placeholder="Web Development, Machine Learning, Cybersecurity">
+            </div>
+
+            <div class="answer-actions-row">
+              <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+              <button type="button" id="cancel-edit-btn" class="btn btn-ghost">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="settings" class="dashboard-split-row" style="margin-top:0;">
+          <form id="settings-form" class="card form-stack">
+            <h2 class="card-title">Interview & Account Settings</h2>
+            <div class="field">
+              <label for="pref-timer">Default Timer per Question (seconds)</label>
+              <select id="pref-timer" class="select-control">
+                <option value="120">2:00 (120 seconds)</option>
+                <option value="150">2:30 (150 seconds - Default)</option>
+                <option value="180">3:00 (180 seconds)</option>
+                <option value="300">5:00 (300 seconds)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pref-qcount">Default Questions per Session</label>
+              <select id="pref-qcount" class="select-control">
+                <option value="5">5 Questions</option>
+                <option value="10">10 Questions</option>
+              </select>
+            </div>
+            <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+              <input type="checkbox" id="pref-email-notif">
+              <span>Enable activity summary notifications</span>
+            </label>
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+          </form>
+
+          <form id="password-form" class="card form-stack">
+            <h2 class="card-title">Change Password</h2>
+            <div id="password-alert" class="alert-banner alert-info" hidden></div>
+            <div class="field">
+              <label for="curr-password">Current Password</label>
+              <input type="password" id="curr-password" class="input-control" autocomplete="current-password">
+            </div>
+            <div class="field">
+              <label for="new-password">New Password</label>
+              <input type="password" id="new-password" class="input-control" minlength="8" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+              <label for="confirm-new-password">Confirm New Password</label>
+              <input type="password" id="confirm-new-password" class="input-control" minlength="8" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Update Password</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>

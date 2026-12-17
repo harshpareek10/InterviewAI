@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Mock Interview Simulator – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to mock interview</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div id="interview-loading" class="card">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <progress aria-label="Loading interview session" class="loading-spinner"></progress>
+            <span>Loading mock interview session...</span>
+          </div>
+        </div>
+
+        <div id="interview-workspace" hidden>
+          <div class="interview-meta-bar">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+              <h1 class="page-title" id="interview-category-title" style="font-size:1.4rem;">Mock Interview</h1>
+              <span class="badge badge-blue" id="question-subtopic-badge">Topic</span>
+              <span class="badge badge-purple" id="question-difficulty-badge">Difficulty</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <span class="badge badge-blue" id="question-counter-badge">Question 1 of 10</span>
+              <div class="timer-pill" id="countdown-timer" aria-live="off">02:30</div>
+            </div>
+          </div>
+
+          <div class="interview-layout">
+            <section class="card form-stack">
+              <div>
+                <h2 id="question-text" style="margin:0;font-size:1.25rem;line-height:1.45;"></h2>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  id="toggle-hint-btn"
+                  class="btn btn-ghost btn-sm"
+                  aria-expanded="false"
+                  aria-controls="hint-drawer"
+                >
+                  💡 Show Hint
+                </button>
+                <div id="hint-drawer" class="hint-box" style="margin-top:0.65rem;" hidden></div>
+              </div>
+
+              <div class="field">
+                <label for="answer-textarea">Your Answer</label>
+                <textarea
+                  id="answer-textarea"
+                  class="textarea-control answer-textarea"
+                  placeholder="Type your answer here... Explain core concepts, contrast options, and include a practical example."
+                  maxlength="3000"
+                ></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                  <span class="field-hint" id="answer-counter">0 words • 0/3000 chars</span>
+                  <span class="badge badge-green" id="answered-status-pill" hidden>Evaluated</span>
+                </div>
+              </div>
+
+              <div id="inline-eval-banner" class="alert-banner alert-success" hidden></div>
+
+              <div class="answer-actions-row">
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                  <button type="button" id="prev-question-btn" class="btn btn-secondary">← Previous</button>
+                  <button type="button" id="next-question-btn" class="btn btn-secondary">Next →</button>
+                </div>
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                  <button type="button" id="view-feedback-btn" class="btn btn-purple" hidden>View Detailed Feedback</button>
+                  <button type="button" id="submit-answer-btn" class="btn btn-primary">Submit Answer</button>
+                  <button type="button" id="finish-session-btn" class="btn btn-ghost">Finish Session</button>
+                </div>
+              </div>
+            </section>
+
+            <aside class="form-stack">
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <h2 class="card-title" style="margin:0;">Question Progress</h2>
+                  <span class="badge badge-blue" id="progress-fraction">0/10</span>
+                </div>
+                <div id="question-dots-grid" class="question-dots-grid"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Interview Tips</h2>
+                <ul class="checklist">
+                  <li><span class="badge badge-green">✓</span><span>Give a clear structured explanation</span></li>
+                  <li><span class="badge badge-green">✓</span><span>Add real-world examples or use cases</span></li>
+                  <li><span class="badge badge-green">✓</span><span>Compare trade-offs and edge cases</span></li>
+                  <li><span class="badge badge-green">✓</span><span>Mention accurate technical keywords</span></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/interview.js"></script>
+</body>
+</html>

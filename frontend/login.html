@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Login – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to login form</a>
+
+  <main id="main-content" class="auth-page-wrap" tabindex="-1">
+    <div class="auth-shell">
+      <section class="auth-left">
+        <div>
+          <a class="brand-logo" href="index.html">
+            <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+            <span>Interview<span class="brand-logo-accent">AI</span></span>
+          </a>
+          <h1>Welcome Back</h1>
+          <p>Login to continue your interview practice and track your progress.</p>
+        </div>
+        <img src="assets/auth-student.svg" alt="Student practicing technical interviews on a laptop" width="420" height="340">
+        <a href="index.html" class="field-hint">← Back to Homepage</a>
+      </section>
+
+      <section class="auth-right">
+        <nav class="auth-tabs" aria-label="Authentication mode">
+          <a href="login.html" class="auth-tab is-active" aria-current="page">Login</a>
+          <a href="register.html" class="auth-tab">Sign Up</a>
+        </nav>
+
+        <div id="auth-alert" class="alert-banner alert-error" hidden></div>
+
+        <form id="login-form" class="form-stack">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="input-control"
+              placeholder="your@email.com"
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              data-error="login-email-error"
+              required
+            >
+            <div id="login-email-error" class="error-msg">Enter a valid email address (e.g., student@college.edu).</div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="input-control"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                minlength="8"
+                data-error="login-password-error"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle-btn"
+                id="toggle-login-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                👁
+              </button>
+            </div>
+            <div id="login-password-error" class="error-msg">Password must be at least 8 characters.</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.88rem;color:var(--text-secondary);cursor:pointer;">
+              <input type="checkbox" id="remember-me" name="rememberMe" checked>
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="btn-ghost" id="forgot-password-trigger" style="border:0;padding:0;min-block-size:auto;color:#60a5fa;font-size:0.88rem;background:transparent;cursor:pointer;">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="login-submit-btn">Login</button>
+        </form>
+
+        <div class="auth-divider">or continue with</div>
+
+        <div class="form-stack" style="gap:0.65rem;">
+          <button type="button" class="btn oauth-btn" id="google-auth-btn">
+            <span aria-hidden="true">G</span>
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" class="btn oauth-btn" id="github-auth-btn">
+            <span aria-hidden="true">⌘</span>
+            <span>Continue with GitHub</span>
+          </button>
+        </div>
+
+        <p style="text-align:center;margin:0;font-size:0.9rem;color:var(--text-muted);">
+          Don't have an account? <a href="register.html" style="color:#60a5fa;font-weight:600;">Sign Up</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="forgot-dialog" class="app-dialog" closedby="any" aria-labelledby="forgot-dialog-title">
+    <div class="dialog-header">
+      <h1 id="forgot-dialog-title" class="dialog-title">Reset Password</h1>
+      <button type="button" class="icon-btn" id="forgot-close-btn" aria-label="Close password reset dialog">×</button>
+    </div>
+    <form id="forgot-form" class="form-stack">
+      <p class="page-subtitle">Enter your registered email address to request a password reset.</p>
+      <div id="forgot-alert" class="alert-banner alert-info" hidden></div>
+      <div class="field">
+        <label for="forgot-email">Registered Email</label>
+        <input type="email" id="forgot-email" name="email" class="input-control" placeholder="your@email.com" required>
+      </div>
+      <div class="answer-actions-row">
+        <button type="submit" class="btn btn-primary">Request Reset</button>
+        <button type="button" class="btn btn-secondary" id="forgot-cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

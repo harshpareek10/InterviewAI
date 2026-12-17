@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Contact & Support – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to contact form</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+        <span>Interview<span class="brand-logo-accent">AI</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" id="public-auth-actions">
+        <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="public-main" tabindex="-1">
+    <div class="section-header-center">
+      <h1 class="page-title" style="font-size:clamp(1.85rem,3.5vw,2.5rem);">Get in Touch</h1>
+      <p>We'd love to hear from you. Send questions, feedback, or support inquiries below.</p>
+    </div>
+
+    <div class="contact-split">
+      <section class="card">
+        <div id="contact-alert" class="alert-banner alert-info" hidden style="margin-bottom:1rem;"></div>
+        <form id="contact-form" class="form-stack">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="contact-name">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="input-control"
+                placeholder="Your name"
+                autocomplete="name"
+                minlength="2"
+                data-error="contact-name-error"
+                required
+              >
+              <div id="contact-name-error" class="error-msg">Please enter your name (at least 2 characters).</div>
+            </div>
+
+            <div class="field">
+              <label for="contact-email">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="input-control"
+                placeholder="your@email.com"
+                autocomplete="email"
+                data-error="contact-email-error"
+                required
+              >
+              <div id="contact-email-error" class="error-msg">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contact-subject">Subject</label>
+            <select id="contact-subject" name="subject" class="select-control" data-error="contact-subject-error" required>
+              <option value="">Select a subject</option>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Technical Support">Technical Support</option>
+              <option value="Interview Question Feedback">Interview Question Feedback</option>
+              <option value="Resume Analysis Issue">Resume Analysis Issue</option>
+              <option value="Academic / Campus Demo">Academic / Campus Demo</option>
+            </select>
+            <div id="contact-subject-error" class="error-msg">Please select a subject.</div>
+          </div>
+
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              class="textarea-control"
+              placeholder="Your message..."
+              minlength="10"
+              data-error="contact-message-error"
+              required
+            ></textarea>
+            <div id="contact-message-error" class="error-msg">Please enter at least 10 characters.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
+        </form>
+      </section>
+
+      <aside class="card form-stack">
+        <h2 class="card-title">Support Information</h2>
+        <div id="contact-config-details" class="form-stack">
+          <p class="page-subtitle">Checking configured support channels...</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0;">
+      <span>InterviewAI – AI-Powered Interview Preparation System</span>
+      <span><a href="index.html">Home</a> • <a href="about.html">About</a> • <a href="pricing.html">Pricing</a></span>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/contact.js"></script>
+</body>
+</html>

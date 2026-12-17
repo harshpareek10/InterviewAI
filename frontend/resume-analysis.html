@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Resume Analysis – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to resume analysis</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Resume Analysis</h1>
+            <p class="page-subtitle">Upload your PDF resume for automated technical skill extraction and role gap detection.</p>
+          </div>
+        </div>
+
+        <div class="resume-grid">
+          <section class="form-stack">
+            <form id="resume-upload-form" class="card form-stack">
+              <div class="field">
+                <label for="target-role-select">Target Job Role</label>
+                <select id="target-role-select" name="targetRole" class="select-control" required>
+                  <option value="Frontend Developer">Frontend Developer</option>
+                  <option value="Backend Developer">Backend Developer</option>
+                  <option value="Python Developer">Python Developer</option>
+                  <option value="Data Analyst">Data Analyst</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                  <option value="Full Stack Developer">Full Stack Developer</option>
+                </select>
+              </div>
+
+              <div class="dropzone" id="resume-dropzone">
+                <span class="badge badge-blue">PDF Only • Max 5 MB</span>
+                <strong>Upload Your Resume (PDF)</strong>
+                <p class="field-hint" id="selected-file-label">Drag and drop your PDF here or click to choose a file.</p>
+                <input type="file" id="resume-file-input" name="resume" accept=".pdf,application/pdf" class="visually-hidden">
+                <button type="button" id="choose-file-btn" class="btn btn-purple">Choose File</button>
+              </div>
+
+              <div id="resume-upload-alert" class="alert-banner alert-error" hidden></div>
+
+              <button type="submit" id="analyze-resume-btn" class="btn btn-primary">Analyze Resume</button>
+            </form>
+
+            <div class="card">
+              <h2 class="card-title">What You'll Get</h2>
+              <ul class="checklist">
+                <li><span class="badge badge-green">✓</span><span>Automated PDF text & technical skills extraction</span></li>
+                <li><span class="badge badge-green">✓</span><span>Missing skills comparison for your target role</span></li>
+                <li><span class="badge badge-green">✓</span><span>Approximate skill-match readiness score</span></li>
+                <li><span class="badge badge-green">✓</span><span>Actionable resume improvement suggestions</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="form-stack">
+            <div class="card form-stack" id="resume-result-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                <h2 class="card-title" style="margin:0;" id="resume-result-heading">Analysis Output</h2>
+                <span class="badge badge-blue" id="resume-role-badge" hidden>Role</span>
+              </div>
+
+              <div id="resume-empty-state" class="empty-state">
+                <p>No resume analyzed yet. Upload a PDF resume on the left to inspect extracted skills and gaps.</p>
+              </div>
+
+              <div id="resume-results-body" class="form-stack" hidden>
+                <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+                  <div id="resume-score-ring"></div>
+                  <div style="flex:1;min-inline-size:200px;">
+                    <strong id="resume-file-meta"></strong>
+                    <p id="resume-disclaimer" class="field-hint" style="margin-top:0.35rem;"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="card-title" style="font-size:0.95rem;">Extracted Skills</h3>
+                  <div id="extracted-skills-list" class="chip-list"></div>
+                </div>
+
+                <div>
+                  <h3 class="card-title" style="font-size:0.95rem;">Missing Skills</h3>
+                  <div id="missing-skills-list" class="chip-list"></div>
+                </div>
+
+                <div>
+                  <h3 class="card-title" style="font-size:0.95rem;">Recommended Skills to Learn Next</h3>
+                  <div id="recommended-skills-list" class="chip-list"></div>
+                </div>
+
+                <div id="highlights-section" class="form-stack" hidden>
+                  <div>
+                    <h3 class="card-title" style="font-size:0.95rem;">Detected Experience & Projects</h3>
+                    <ul id="highlights-list" class="checklist"></ul>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="card-title" style="font-size:0.95rem;">Improvement Suggestions</h3>
+                  <ul id="resume-recommendations-list" class="checklist"></ul>
+                </div>
+
+                <a href="categories.html" class="btn btn-purple">Practice Target Role Interview →</a>
+              </div>
+            </div>
+
+            <div class="card" id="resume-history-card" hidden>
+              <h2 class="card-title">Previous Analyses</h2>
+              <div id="resume-history-list" class="form-stack"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/resume.js"></script>
+</body>
+</html>

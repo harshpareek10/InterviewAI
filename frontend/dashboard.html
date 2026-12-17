@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Candidate Dashboard – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to dashboard content</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <section class="dashboard-welcome-row">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+            <h1 class="page-title" id="welcome-heading">Welcome back!</h1>
+            <p class="page-subtitle">Ready to practice and improve your interview skills?</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
+              <a href="categories.html" class="btn btn-primary btn-sm">Start Mock Interview →</a>
+              <a href="performance.html" class="btn btn-secondary btn-sm">View Performance Analysis</a>
+            </div>
+          </div>
+
+          <div class="card progress-banner-card">
+            <div>
+              <h2 class="card-title" style="margin-bottom:0.25rem;">Your Progress</h2>
+              <p class="page-subtitle" id="progress-encouragement">Start practicing to build your score.</p>
+            </div>
+            <div id="dashboard-progress-ring"></div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Interview statistics">
+          <article class="stat-card">
+            <div class="stat-icon badge-blue"><span>🎙</span></div>
+            <div class="stat-value" id="stat-total-interviews">0</div>
+            <div class="stat-label">Total Mock Interviews</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon badge-green"><span>◎</span></div>
+            <div class="stat-value" id="stat-avg-score">0%</div>
+            <div class="stat-label">Average Score</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon badge-purple"><span>▦</span></div>
+            <div class="stat-value" id="stat-categories">0</div>
+            <div class="stat-label">Categories Practised</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon badge-amber"><span>✓</span></div>
+            <div class="stat-value" id="stat-questions">0</div>
+            <div class="stat-label">Questions Answered</div>
+          </article>
+        </section>
+
+        <section style="margin-bottom:1.5rem;">
+          <div class="page-header" style="margin-bottom:0.9rem;">
+            <h2 class="card-title" style="margin:0;font-size:1.15rem;">Continue Practice & Recommended Categories</h2>
+            <a href="categories.html" class="btn btn-ghost btn-sm">Browse All Categories →</a>
+          </div>
+          <div id="continue-practice-grid" class="continue-grid"></div>
+        </section>
+
+        <section class="dashboard-split-row">
+          <div class="card">
+            <div class="page-header" style="margin-bottom:0.9rem;">
+              <h2 class="card-title" style="margin:0;">Recent Performance</h2>
+              <a href="performance.html" class="field-hint" style="color:#60a5fa;">Full Analytics →</a>
+            </div>
+            <div id="dashboard-recent-perf" class="form-stack"></div>
+          </div>
+
+          <div class="card">
+            <div class="page-header" style="margin-bottom:0.9rem;">
+              <h2 class="card-title" style="margin:0;">Recent Interview History</h2>
+              <a href="history.html" class="field-hint" style="color:#60a5fa;">View All →</a>
+            </div>
+            <div id="dashboard-recent-history" class="form-stack"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

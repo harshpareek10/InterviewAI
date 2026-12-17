@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Answer Review & AI Feedback – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to feedback review</a>
+
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Sidebar"></aside>
+    <div class="workspace-area">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Answer Feedback</h1>
+            <p class="page-subtitle" id="feedback-question-subtitle">Detailed NLP evaluation and improvement guidance.</p>
+          </div>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <a href="categories.html" class="btn btn-secondary btn-sm">Practice Another Category</a>
+            <a href="performance.html" class="btn btn-primary btn-sm">Performance Analysis →</a>
+          </div>
+        </div>
+
+        <div id="session-switcher-bar" class="card" style="margin-bottom:1.25rem;" hidden>
+          <div class="field">
+            <label for="session-question-select">Review Question in This Session</label>
+            <select id="session-question-select" class="select-control"></select>
+          </div>
+        </div>
+
+        <div id="feedback-empty" class="card empty-state" hidden>
+          <p>No evaluated answers found for this record yet.</p>
+          <a href="categories.html" class="btn btn-primary">Start a Mock Interview</a>
+        </div>
+
+        <div id="feedback-content" hidden>
+          <div class="feedback-top-grid">
+            <section class="card form-stack">
+              <div>
+                <h2 class="card-title">Question</h2>
+                <p id="fb-question-text" style="margin:0;font-weight:600;"></p>
+              </div>
+              <div>
+                <h2 class="card-title">Your Answer</h2>
+                <p id="fb-submitted-answer" style="margin:0;color:var(--text-secondary);background:var(--bg-input);padding:0.9rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);"></p>
+              </div>
+              <div>
+                <h2 class="card-title">AI Feedback Summary</h2>
+                <p id="fb-remarks" style="margin:0;color:var(--text-secondary);"></p>
+                <p id="fb-disclaimer" class="field-hint" style="margin-top:0.5rem;"></p>
+              </div>
+            </section>
+
+            <aside class="card form-stack">
+              <div style="display:flex;align-items:center;gap:1rem;">
+                <div id="fb-score-ring"></div>
+                <div>
+                  <div class="badge badge-green" id="fb-accuracy-badge">Good Answer!</div>
+                  <p class="page-subtitle" style="margin-top:0.45rem;" id="fb-conceptual-label">Conceptual Accuracy: —</p>
+                </div>
+              </div>
+              <div>
+                <h2 class="card-title">Strengths</h2>
+                <ul id="fb-strengths-list" class="checklist"></ul>
+              </div>
+            </aside>
+          </div>
+
+          <div class="dashboard-split-row" style="margin-top:0;">
+            <section class="card form-stack">
+              <h2 class="card-title">Correct Concepts Covered</h2>
+              <div id="fb-correct-concepts" class="chip-list"></div>
+
+              <h2 class="card-title" style="margin-top:0.75rem;">Missing Concepts & Weak Areas</h2>
+              <div id="fb-missing-concepts" class="chip-list"></div>
+            </section>
+
+            <section class="card form-stack">
+              <h2 class="card-title">Suggested Improvements</h2>
+              <ul id="fb-suggestions-list" class="checklist"></ul>
+            </section>
+          </div>
+
+          <section class="card" style="margin-top:1.25rem;">
+            <h2 class="card-title">Example / Recommended Answer</h2>
+            <p id="fb-sample-answer" style="margin:0;color:var(--text-secondary);line-height:1.65;"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/feedback.js"></script>
+</body>
+</html>

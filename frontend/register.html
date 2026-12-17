@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Sign Up – InterviewAI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to registration form</a>
+
+  <main id="main-content" class="auth-page-wrap" tabindex="-1">
+    <div class="auth-shell">
+      <section class="auth-left">
+        <div>
+          <a class="brand-logo" href="index.html">
+            <span class="brand-logo-icon"><img src="assets/favicon.svg" alt="" width="28" height="28"></span>
+            <span>Interview<span class="brand-logo-accent">AI</span></span>
+          </a>
+          <h1>Start Your Journey</h1>
+          <p>Create your InterviewAI candidate profile to practice mock interviews, analyze your resume, and track progress.</p>
+        </div>
+        <img src="assets/auth-student.svg" alt="Candidate preparing for interviews with AI" width="420" height="340">
+        <a href="index.html" class="field-hint">← Back to Homepage</a>
+      </section>
+
+      <section class="auth-right">
+        <nav class="auth-tabs" aria-label="Authentication mode">
+          <a href="login.html" class="auth-tab">Login</a>
+          <a href="register.html" class="auth-tab is-active" aria-current="page">Sign Up</a>
+        </nav>
+
+        <div id="auth-alert" class="alert-banner alert-error" hidden></div>
+
+        <form id="register-form" class="form-stack">
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                class="input-control"
+                placeholder="Harsh Pareek"
+                autocomplete="name"
+                minlength="2"
+                data-error="reg-name-error"
+                required
+              >
+              <div id="reg-name-error" class="error-msg">Enter your full name (at least 2 characters).</div>
+            </div>
+
+            <div class="field">
+              <label for="reg-email">Email</label>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                class="input-control"
+                placeholder="student@college.edu"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                data-error="reg-email-error"
+                required
+              >
+              <div id="reg-email-error" class="error-msg">Enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reg-roll">Roll Number</label>
+              <input
+                type="text"
+                id="reg-roll"
+                name="rollNumber"
+                class="input-control"
+                placeholder="PIET24CS058"
+                data-error="reg-roll-error"
+                required
+              >
+              <div id="reg-roll-error" class="error-msg">Roll number is required.</div>
+            </div>
+
+            <div class="field">
+              <label for="reg-phone">Phone Number</label>
+              <input
+                type="tel"
+                id="reg-phone"
+                name="phoneNumber"
+                class="input-control"
+                placeholder="+91 98765 43210"
+                autocomplete="tel"
+                minlength="8"
+                data-error="reg-phone-error"
+                required
+              >
+              <div id="reg-phone-error" class="error-msg">Enter a valid phone number.</div>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reg-college">College Name</label>
+              <input
+                type="text"
+                id="reg-college"
+                name="collegeName"
+                class="input-control"
+                placeholder="Poornima Institute of Engineering & Technology"
+                data-error="reg-college-error"
+                required
+              >
+              <div id="reg-college-error" class="error-msg">College name is required.</div>
+            </div>
+
+            <div class="field">
+              <label for="reg-track">Target Career Track</label>
+              <select id="reg-track" name="targetCareerTrack" class="select-control" required>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <span id="reg-pwd-hint" class="field-hint">At least 8 characters.</span>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="reg-password"
+                  name="password"
+                  class="input-control"
+                  placeholder="Create password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  aria-describedby="reg-pwd-hint"
+                  data-error="reg-password-error"
+                  required
+                >
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  id="toggle-reg-password"
+                  aria-pressed="false"
+                  aria-label="Show password"
+                >
+                  👁
+                </button>
+              </div>
+              <div id="reg-password-error" class="error-msg">Password must be at least 8 characters.</div>
+            </div>
+
+            <div class="field">
+              <label for="reg-confirm">Confirm Password</label>
+              <span class="field-hint">Re-enter your password.</span>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="reg-confirm"
+                  name="confirmPassword"
+                  class="input-control"
+                  placeholder="Confirm password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  data-error="reg-confirm-error"
+                  required
+                >
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  id="toggle-reg-confirm"
+                  aria-pressed="false"
+                  aria-label="Show confirm password"
+                >
+                  👁
+                </button>
+              </div>
+              <div id="reg-confirm-error" class="error-msg">Passwords must match.</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="register-submit-btn">Create Account</button>
+        </form>
+
+        <div class="auth-divider">or sign up with</div>
+
+        <div class="form-grid-2">
+          <button type="button" class="btn oauth-btn" id="google-auth-btn">
+            <span aria-hidden="true">G</span>
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" class="btn oauth-btn" id="github-auth-btn">
+            <span aria-hidden="true">⌘</span>
+            <span>Continue with GitHub</span>
+          </button>
+        </div>
+
+        <p style="text-align:center;margin:0;font-size:0.9rem;color:var(--text-muted);">
+          Already have an account? <a href="login.html" style="color:#60a5fa;font-weight:600;">Login</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/auth.js"></script>
+</body>
+</html>

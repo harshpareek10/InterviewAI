@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+ai-service/.venv/
+ai-service/venv/
+__pycache__/
+*.py[cod]
+
+# Environment files
+.env
+backend/.env
+ai-service/.env
+
+# Uploads & runtime logs
+backend/uploads/
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
